@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlie 嘅小天地</title>
+<style>
+  :root {
+    --purple: #7c3aed;
+    --purple-soft: #f3efff;
+    --coral: #f97362;
+    --coral-soft: #fff1ee;
+    --ink: #2b2733;
+    --muted: #6f6a7a;
+    --bg: #fdfcfa;
+    --card: #ffffff;
+    --border: #ece7f7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header {
+    text-align: center;
+    padding: 84px 20px 64px;
+    background: linear-gradient(180deg, var(--purple-soft) 0%, var(--bg) 100%);
+  }
+  header .badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--purple);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  header h1 span { color: var(--purple); }
+  header p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  section { padding: 56px 0 8px; }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 10px; height: 22px;
+    border-radius: 4px;
+    background: var(--coral);
+    display: inline-block;
+  }
+
+  /* About */
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.05);
+  }
+  .about-card p + p { margin-top: 12px; }
+
+  /* Interests */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.05);
+    transition: transform 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card .icon { font-size: 1.9rem; }
+  .card h3 { margin: 10px 0 6px; font-size: 1.1rem; }
+  .card:nth-child(1) h3 { color: var(--purple); }
+  .card:nth-child(2) h3 { color: var(--coral); }
+  .card:nth-child(3) h3 { color: var(--purple); }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Contact */
+  .contact-card {
+    background: var(--coral-soft);
+    border: 1px solid #ffd9d2;
+    border-radius: 16px;
+    padding: 26px 28px;
+  }
+  .contact-card p { margin-top: 10px; color: var(--ink); }
+  .contact-card a { color: var(--coral); font-weight: 600; text-decoration: none; }
+  .contact-card a:hover { text-decoration: underline; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 48px 20px 40px;
+  }
+
+  /* Back to top */
+  #toTop {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px; height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    display: none;
+  }
+  #toTop:hover { background: #6d28d9; }
+
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    header { padding: 60px 16px 48px; }
+    section { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">👋 歡迎嚟到</span>
+  <h1>Charlie 嘅<span>小天地</span></h1>
+  <p>你好呀！我係 Charlie，呢度係我嘅個人小站。</p>
+</header>
+
+<div class="wrap">
+
+  <section id="about">
+    <h2>自我介紹</h2>
+    <div class="about-card">
+      <p>我係 Charlie，一個鍾意探索新嘢嘅人。平時最享受嘅，係搵到一件細小事、再慢慢把它做好嘅過程。</p>
+      <p>我對科技同生活嘅結合特別有興趣，成日試住用新工具幫自己同身邊人慳時間。</p>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>我嘅興趣</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">⛰️</div>
+        <h3>行山</h3>
+        <p>放假就會出走到郊外，行返幾座山。行到頂嗰陣嗰陣，成日覺得值回票價。</p>
+      </div>
+      <div class="card">
+        <div class="icon">☕</div>
+        <h3>咖啡</h3>
+        <p>鍾意探尋街角嘅小店，亦鍾意喺屋企自己冲。一杯好咖啡，一日即刻精神晒。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📷</div>
+        <h3>攝影</h3>
+        <p>隨手帶住相機，拍街景、拍人、拍光線。照片係我觀察世界嘅方式。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>聯絡我</h2>
+    <div class="contact-card">
+      <p>想同我傾吓？歡迎聯絡：</p>
+      <p>📧 <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Charlie 嘅小天地 · 由 AI 協助建立
+</footer>
+
+<button id="toTop" title="返回頂部" aria-label="返回頂部">↑</button>
+
+<script>
+  const btn = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>
